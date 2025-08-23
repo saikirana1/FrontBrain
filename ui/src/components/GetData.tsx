@@ -12,7 +12,7 @@ function GetData() {
       setIsLoading(false);
       console.log(res.data);
     } catch (err) {
-      setError("Failed to fetch products ❌");
+      setError("Failed to fetch products data");
       console.log(err);
     } finally {
       setIsLoading(false);
