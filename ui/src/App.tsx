@@ -1,9 +1,11 @@
 import "./App.css";
 import GetData from "./components/GetData";
+import PostData from "./components/PostData";
 function App() {
   return (
     <>
-      <GetData></GetData>
+      {/* <GetData></GetData> */}
+      <PostData></PostData>
     </>
   );
 }

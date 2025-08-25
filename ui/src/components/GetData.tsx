@@ -1,41 +1,42 @@
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
-import { useState } from "react";
+
 function GetData() {
-  const [data, setData] = useState(null);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState(null);
-  const datafun = async () => {
-    try {
-      const res = await axios.get("http://localhost:4000/products");
-      setData(res.data);
-      setIsLoading(false);
-      console.log(res.data);
-    } catch (err) {
-      setError("Failed to fetch products data");
-      console.log(err);
-    } finally {
-      setIsLoading(false);
-    }
+  const queryfn = async () => {
+    const id = "2";
+    const res = await axios.get(`http://localhost:4000/products/${id}`);
+    return res.data;
   };
-  const handlesubmit = () => {
-    console.log("clicked");
-    setIsLoading(true);
-    datafun();
+
+  const { data, isLoading, isError, error, refetch } = useQuery({
+    queryKey: ["pid"],
+    queryFn: queryfn,
+    enabled: false,
+  });
+
+  const handleclick = () => {
+    refetch();
   };
+
   if (isLoading) {
-    return <div>loading....</div>;
+    return <div>Loading...</div>;
   }
-  if (error) {
-    return <div>{error}</div>;
+
+  if (isError) {
+    return <div>Error: {(error as Error).message}</div>;
   }
+
   return (
     <>
-      <div>hi</div>
-      <button type="button" onClick={handlesubmit}>
-        getdata
-      </button>
-      {data &&
+      <div>
+        <button type="button" onClick={handleclick}>
+          getdata
+        </button>
+      </div>
+
+      {data && <div>{data.name}</div>}
+
+      {Array.isArray(data) &&
         data.map((item: any, index: number) => (
           <div key={index}>{item.name}</div>
         ))}
