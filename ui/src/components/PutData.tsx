@@ -4,7 +4,6 @@ import { useMutation } from "@tanstack/react-query";
 function PutData() {
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
-  const [userId, setUserId] = useState("");
 
   const putData = async () => {
     const id = 2;
@@ -13,7 +12,6 @@ function PutData() {
       {
         name,
         price,
-        userId,
       },
 
       { headers: { Authorization: "Bearer abc123" } }
@@ -44,14 +42,6 @@ function PutData() {
           type="text"
           value={price}
           onChange={(e) => setPrice(e.target.value)}
-        />
-      </label>
-      <label>
-        User ID:
-        <input
-          type="text"
-          value={userId}
-          onChange={(e) => setUserId(e.target.value)}
         />
       </label>
       <button type="submit">Submit</button>

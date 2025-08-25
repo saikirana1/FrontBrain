@@ -48,7 +48,6 @@ app.put("/products/:id", async (req, res) => {
       data: {
         name,
         price: parseFloat(price),
-        userId: userId ? parseInt(userId) : null,
       },
     });
     res.json(updatedProduct);
@@ -66,6 +65,7 @@ app.patch("/products/:id", async (req, res) => {
     });
     res.json(updatedProduct);
   } catch (error) {
+    console.log(error);
     res.status(500).json({ error: error.message });
   }
 });
